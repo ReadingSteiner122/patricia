@@ -26,13 +26,7 @@ std::vector<int> Partitioner::partitionV2(MPI_Comm comm, const MeshData& mesh_da
     for (int i = 0; i < size; i++) {
         vtxdist[i + 1] += vtxdist[i];
     }
-
-    if (rank == 0) {
-        std::cout << "vtxdist: ";
-        for (int i = 0; i <= size; i++) std::cout << vtxdist[i] << " ";
-        std::cout << std::endl;
-    }
-
+    
     std::vector<int> local_part(local_points);
     int edgecut;
     

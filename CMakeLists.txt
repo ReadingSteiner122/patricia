@@ -3,8 +3,16 @@ project(patricia LANGUAGES C CXX)
 
 find_package(MPI REQUIRED)
 
-set(PARMETIS_ROOT "/apps/spack/opt/spack/linux-rocky9-zen4/gcc-11.5.0/parmetis-4.0.3-acpouis4qfw7ibnfhjdh6rlaacbu4s6c")
-set(METIS_ROOT "/apps/spack/opt/spack/linux-rocky9-zen4/gcc-11.5.0/metis-5.1.0-uodozno6bukoibn7bq47diyfytlfdt5k")
+set(PARMETIS_ROOT "" CACHE PATH "Path to Parmetis")
+set(METIS_ROOT "" CACHE PATH "Path to Metis")
+
+if(NOT PARMETIS_ROOT)
+    message(FATAL_ERROR "PARMETIS_ROOT not set, please pass it via -D")
+endif()
+
+if(NOT METIS_ROOT)
+    message(FATAL_ERROR "METIS_ROOT not set, please pass it via -D")
+endif()
 
 add_executable(patricia
     src/main.cpp
