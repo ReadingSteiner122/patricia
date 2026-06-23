@@ -42,39 +42,13 @@ int main(int argc, char** argv) {
     }
 
     MeshReader reader;
-    MeshData mesh_data;
-    if (rank == 0) {
-        mesh_data = reader.read(input_file, dim);
-    }
-
-    MPI_Bcast(&mesh_data.num_points, 1, MPI_INT, 0, MPI_COMM_WORLD);
-
-    int xadj_size = 0;
-    int adjncy_size = 0;
-    if (rank == 0) {
-        xadj_size = mesh_data.num_points + 1;
-        adjncy_size = mesh_data.xadj[mesh_data.num_points];
-    }
-
-    MPI_Bcast(&xadj_size, 1, MPI_INT, 0, MPI_COMM_WORLD);
-
-    mesh_data.xadj.resize(xadj_size);
-
-    MPI_Bcast(mesh_data.xadj.data(), xadj_size, MPI_INT, 0, MPI_COMM_WORLD); // copy the adjacency matrix and offsets to all ranks (since the calculation is only on rank 0)
-
-    // Ensure adjncy has a valid (non-null) buffer on non-root ranks for MPI_Scatterv
-    // (Open MPI 5.0.5 dereferences the send buffer on all ranks, not just root)
-    if (rank != 0) {
-        mesh_data.adjncy.resize(1);
-    }
+    MeshData mesh_data = reader.readV2(input_file, dim, MPI_COMM_WORLD);
 
     Partitioner partitioner;
-    std::vector<int> parts = partitioner.partition(MPI_COMM_WORLD, mesh_data, num_parts);
+    std::vector<int> local_parts = partitioner.partitionV2(MPI_COMM_WORLD, mesh_data, num_parts);
 
-    if (rank == 0) {
-        PartitionWriter writer;
-        writer.write(output_file, parts, mesh_data);
-    }
+    PartitionWriter writer;
+    writer.writeV2(output_file, local_parts, mesh_data, MPI_COMM_WORLD);
 
     MPI_Finalize();
     return EXIT_SUCCESS;

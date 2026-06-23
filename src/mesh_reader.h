@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <set>
+#include <mpi.h>
 
 struct Point2D{
     double x;
@@ -45,6 +46,7 @@ struct MeshData{
 class MeshReader {
     public:
         MeshData read(const std:: string& filename, int dim);
+        MeshData readV2(const std:: string& filename, int dim, MPI_Comm comm);
 };
 
 #endif // MESH_READER_H
