@@ -39,7 +39,6 @@ MeshData MeshReader::readV2(const std::string& filename, int dim, MPI_Comm comm)
     }
     int total_points;
     file >> total_points;
-    file.ignore(); // skip the newline after total_points
 
     int points_per_rank = total_points / size;
     int remainder = total_points % size;

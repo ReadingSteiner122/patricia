@@ -49,4 +49,4 @@ class MeshReader {
         MeshData readV2(const std:: string& filename, int dim, MPI_Comm comm);
 };
 
-#endif // MESH_READER_H
+#endif
