@@ -20,6 +20,7 @@ struct Point2D{
 };
 
 struct Point3D{
+    int idx;
     double x;
     double y;
     double z;

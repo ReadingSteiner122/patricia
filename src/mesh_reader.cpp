@@ -54,8 +54,6 @@ MeshData MeshReader::readV2(const std::string& filename, int dim, MPI_Comm comm)
 
         if (point_idx >= start_index && point_idx < start_index + local_num_points) {
             std::istringstream iss(line);
-            int file_idx;
-            iss >> file_idx;
             switch (dim) {
                 case 2: {
                     Point2D point;
@@ -72,7 +70,7 @@ MeshData MeshReader::readV2(const std::string& filename, int dim, MPI_Comm comm)
                 }
                 case 3: {
                     Point3D point;
-                    iss >> point.x >> point.y >> point.z
+                    iss >> point.idx >> point.x >> point.y >> point.z
                         >> point.status >> point.min_dist;
                     for (int j = 0; j < 3; ++j) iss >> point.tan1[j];
                     for (int j = 0; j < 3; ++j) iss >> point.tan2[j];
