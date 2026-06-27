@@ -93,7 +93,7 @@ void PartitionWriter::writeV2(const std::string& filename, const std::vector<int
                     for (int i = 0; i < local_points; i++) {
                         const Point2D& p = mesh.point_data[i];
                         file << local_partitions[i] << " "
-                             << i + 1 << " " << p.x << " " << p.y << " "
+                             << p.x << " " << p.y << " "
                              << p.left << " " << p.right << " "
                              << p.status << " " << p.geo_index << " "
                              << p.min_dist << " " << p.vor_area << " "
@@ -109,7 +109,7 @@ void PartitionWriter::writeV2(const std::string& filename, const std::vector<int
                     for (int i = 0; i < local_points; i++) {
                         const Point3D& p = mesh.point_data_3d[i];
                         file << local_partitions[i] << " "
-                             << i + 1 << " " << p.x << " " << p.y << " " << p.z << " "
+                             << p.idx << " " << p.x << " " << p.y << " " << p.z << " "
                              << p.status << " " << p.min_dist << " "
                              << p.tan1[0] << " " << p.tan1[1] << " " << p.tan1[2] << " "
                              << p.tan2[0] << " " << p.tan2[1] << " " << p.tan2[2] << " "
